@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segar Segera — Rumah Makan Ikan Air Tawar Karangasem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #093520;
+      --primary-light: #e8f5ee;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.2);
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #093520 0%, #0f5132 60%, #146c43 100%);
+      color: white;
+      padding: 56px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #d1fae5;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .hero-card h3 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: #fde68a;
+    }
+
+    .usp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .usp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #f8fafc;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .menu-banner {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-time {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: white;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .menu-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .menu-title-row h4 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .menu-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .prep-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+
+    .add-btn {
+      width: 100%;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Info & Location Section */
+    .info-section {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .info-item h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .info-item p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Cart Drawer / Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+    }
+
+    .drawer-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .cart-item-info h5 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .cart-item-info small {
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .drawer-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .wa-checkout-btn {
+      width: 100%;
+      background: var(--wa);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .wa-checkout-btn:hover {
+      background: var(--wa-hover);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">🐟</div>
+        <div class="brand-text">
+          <h1>Segar Segera</h1>
+          <span>Ikan Air Tawar • Karangasem, Bali</span>
+        </div>
+      </a>
+      <button class="cart-btn" onclick="toggleCart()">
+        <span>🛒 Keranjang</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div>
+        <div class="hero-pill">✨ Ikan Segar Live-Cooking • Harga Transparan</div>
+        <h2>Olahan Ikan Air Tawar Segar di Karangasem, Siap Saji Maksimal 20 Menit!</h2>
+        <p>Nikmati hidangan ikan air tawar pilihan yang langsung diolah saat pesanan masuk. Cocok untuk makan siang praktis maupun santap bersama keluarga tercinta.</p>
+        <div class="hero-actions">
+          <a href="#katalog-menu" class="btn-primary">Lihat Katalog Menu</a>
+          <button class="btn-outline" onclick="toggleCart()">Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Kenapa Pelanggan Memilih Kami?</h3>
+        <ul class="usp-list">
+          <li>✅ <strong>100% Ikan Segar:</strong> Disimpan di etalase es terjaga & dimasak dadakan saat dipesan.</li>
+          <li>⏱️ <strong>Garansi Waktu Saji:</strong> Target penyajian maksimal 20 menit agar tidak mengganggu jam istirahat.</li>
+          <li>💰 <strong>Harga Jelas & Terjangkau:</strong> Daftar harga tertulis pasti mulai Rp27.000 tanpa biaya tersembunyi.</li>
+          <li>📲 <strong>Bisa Pre-Order WA:</strong> Pesan lewat katalog ini, tinggal ambil (takeaway) atau makan di tempat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Menu -->
+  <main class="container" id="katalog-menu">
+    <div class="section-header">
+      <div>
+        <h3>Katalog Menu & Harga</h3>
+        <p>Pilih jenis ikan, tentukan cara masak favoritmu, lalu masukkan ke keranjang pesanan.</p>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">Semua Menu (6)</button>
+      <button class="tab-btn" onclick="filterMenu('ikan', this)">Menu Ikan Utama</button>
+      <button class="tab-btn" onclick="filterMenu('seafood', this)">Udang Segar</button>
+      <button class="tab-btn" onclick="filterMenu('paket', this)">Paket Keluarga</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <!-- Menu dirender lewat JavaScript -->
+    </div>
+
+    <!-- Info Operasional -->
+    <section class="info-section">
+      <div class="info-item">
+        <h4>📍 Lokasi Rumah Makan</h4>
+        <p>Kecamatan Karangasem, Kabupaten Karangasem, Bali (Akses mudah untuk makan siang & keluarga).</p>
+      </div>
+      <div class="info-item">
+        <h4>🕒 Jam Operasional</h4>
+        <p>Buka Setiap Hari: 10.00 – 21.00 WITA. Melayani Dine-In, Takeaway, dan Pesan Antar Sekitar.</p>
+      </div>
+      <div class="info-item">
+        <h4>💳 Metode Pembayaran</h4>
+        <p>Tunai (Cash), QRIS, dan Transfer Bank. Nota digital otomatis terkirim saat pemesanan.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="modal-overlay" id="cart-modal" onclick="closeModalOutside(event)">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3>🛒 Ringkasan Pesanan</h3>
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cart-items-container">
+          <p style="color: var(--muted); text-align: center; padding: 30px 0;">Keranjang masih kosong. Silakan pilih menu terlebih dahulu.</p>
+        </div>
+
+        <div id="checkout-form" style="display: none;">
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;">
+          <div class="form-group">
+            <label>Nama Pemesan</label>
+            <input type="text" id="cust-name" placeholder="Contoh: Pak Made / Budi" />
+          </div>
+          <div class="form-group">
+            <label>Layanan Pesanan</label>
+            <select id="order-type">
+              <option value="Makan di Tempat (Dine-In)">Makan di Tempat (Dine-In)</option>
+              <option value="Bungkus / Ambil Sendiri (Takeaway)">Bungkus / Ambil Sendiri (Takeaway)</option>
+              <option value="Pesan Antar Area Karangasem">Pesan Antar Area Karangasem</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Catatan Tambahan (Opsional)</label>
+            <textarea id="order-note" rows="2" placeholder="Contoh: Sambal dipisah, nasi tambah 1, atau jam ambil 12.15"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>Total Estimasi</span>
+          <span id="cart-total">Rp0</span>
+        </div>
+        <button class="wa-checkout-btn" onclick="checkoutWhatsApp()">
+          <span>📲 Kirim Pesanan via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Menu ditambahkan ke keranjang!</div>
+
+  <script>
+    const menuData = [
+      {
+        id: 1,
+        name: "Ikan Mujair Segar",
+        category: "ikan",
+        price: 27000,
+        badge: "Paling Ekonomis",
+        emoji: "🐟",
+        bg: "linear-gradient(135deg, #dcfce7, #bbf7d0)",
+        desc: "Ikan mujair ukuran pas dengan daging gurih, disajikan hangat bersama nasi putih, lalapan, dan sambal khas Bali."
+      },
+      {
+        id: 2,
+        name: "Ikan Nila Segar",
+        category: "ikan",
+        price: 30000,
+        badge: "Favorit Makan Siang",
+        emoji: "🐠",
+        bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
+        desc: "Ikan nila segar bertekstur lembut tanpa bau tanah, cocok digoreng kering maupun dibakar bumbu madu/pedas."
+      },
+      {
+        id: 3,
+        name: "Ikan Bawal Air Tawar",
+        category: "ikan",
+        price: 32000,
+        badge: "Pilihan Keluarga",
+        emoji: "🐡",
+        bg: "linear-gradient(135deg, #fef3c7, #fde68a)",
+        desc: "Ikan bawal berdaging tebal dengan bumbu meresap sempurna, lengkap dengan sambal matah dan sambal terasi."
+      },
+      {
+        id: 4,
+        name: "Udang Segar Spesial",
+        category: "seafood",
+        price: 45000,
+        badge: "Menu Spesial",
+        emoji: "🦐",
+        bg: "linear-gradient(135deg, #ffedd5, #fed7aa)",
+        desc: "Udang segar pilihan yang dimasak cepat agar tetap juicy dan manis alami, tersedia pilihan saus tiram atau bakar."
+      },
+      {
+        id: 5,
+        name: "Ikan Gurame Jumbo",
+        category: "ikan",
+        price: 60000,
+        badge: "Best Seller",
+        emoji: "🐟",
+        bg: "linear-gradient(135deg, #d1fae5, #a7f3d0)",
+        desc: "Menu unggulan rumah makan kami. Ikan gurame segar dengan porsi besar yang cocok dinikmati berdua atau sekeluarga."
+      },
+      {
+        id: 6,
+        name: "Paket Keluarga Hemat (4 Orang)",
+        category: "paket",
+        price: 115000,
+        badge: "Hemat & Lengkap",
+        emoji: "🍱",
+        bg: "linear-gradient(135deg, #f3e8ff, #e9d5ff)",
+        desc: "1 Gurame + 1 Nila/Mujair + 4 Nasi Putih + Tumis Kangkung + 2 Sambal Spesial + 4 Es Teh Manis."
+      }
+    ];
+
+    let cart = [];
+
+    function formatRupiah(num) {
+      return "Rp" + num.toLocaleString("id-ID");
+    }
+
+    function renderMenu(category = "all") {
+      const grid = document.getElementById("menu-grid");
+      grid.innerHTML = "";
+
+      const filtered = category === "all"
+        ? menuData
+        : menuData.filter(item => item.category === category);
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "menu-card";
+        card.innerHTML = `
+          <div class="menu-banner" style="background: ${item.bg}">
+            <span class="badge-tag">${item.badge}</span>
+            <span>${item.emoji}</span>
+            <span class="badge-time">⏱️ Saji ±15-20 mnt</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <h4>${item.name}</h4>
+              <div class="menu-price">${formatRupiah(item.price)}</div>
+            </div>
+            <p class="menu-desc">${item.desc}</p>
+            <select class="prep-select" id="prep-${item.id}">
+              <option value="Goreng Kering + Sambal">Olahan: Goreng Kering + Sambal</option>
+              <option value="Bakar Bumbu Khas Bali">Olahan: Bakar Bumbu Khas Bali</option>
+              <option value="Bakar Pedas Manis">Olahan: Bakar Pedas Manis</option>
+              <option value="Asam Manis / Saus Tiram">Olahan: Asam Manis / Saus Tiram</option>
+            </select>
+            <button class="add-btn" onclick="addToCart(${item.id})">+ Tambah ke Pesanan</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterMenu(category, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu(category);
+    }
+
+    function addToCart(id) {
+      const item = menuData.find(m => m.id === id);
+      const prep = document.getElementById(`prep-${id}`).value;
+      const key = `${id}-${prep}`;
+
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          prep,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`${item.name} ditambahkan!`);
+    }
+
+    function changeQty(key, delta) {
+      const index = cart.findIndex(c => c.key === key);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById("cart-count").textContent = totalItems;
+      document.getElementById("cart-total").textContent = formatRupiah(totalPrice);
+
+      const container = document.getElementById("cart-items-container");
+      const form = document.getElementById("checkout-form");
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 30px 0;">Keranjang masih kosong. Silakan pilih menu terlebih dahulu.</p>`;
+        form.style.display = "none";
+        return;
+      }
+
+      form.style.display = "block";
+      container.innerHTML = "";
+
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <h5>${item.name}</h5>
+            <small>${item.prep}</small>
+            <small style="color: var(--primary); font-weight: 700;">${formatRupiah(item.price * item.qty)}</small>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+            <span><strong>${item.qty}</strong></span>
+            <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-modal").classList.toggle("open");
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === "cart-modal") {
+        toggleCart();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Silakan pilih menu terlebih dahulu sebelum memesan.");
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim() || "Pelanggan";
+      const orderType = document.getElementById("order-type").value;
+      const note = document.getElementById("order-note").value.trim();
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      let lines = [
+        `Halo *Segar Segera - Ikan Air Tawar Karangasem*, saya mau pesan:`,
+        ``,
+        `*Nama:* ${name}`,
+        `*Layanan:* ${orderType}`,
+        ``,
+        `*Daftar Pesanan:*`
+      ];
+
+      cart.forEach((item, idx) => {
+        lines.push(`${idx + 1}. ${item.name} (${item.prep}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`);
+      });
+
+      lines.push(``);
+      lines.push(`*Total Estimasi:* ${formatRupiah(totalPrice)}`);
+      if (note) {
+        lines.push(`*Catatan:* ${note}`);
+      }
+      lines.push(``);
+      lines.push(`Mohon konfirmasi ketersediaan & estimasi waktu saji. Terima kasih!`);
+
+      // Nomor WhatsApp placeholder (bisa diganti nomor kelompok)
+      const phone = "6281234567890";
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("
+"))}`;
+      window.open(url, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
